@@ -104,29 +104,48 @@ const sudokus = [
 const starts = [0, 3, 6, 27, 30, 33, 54, 57, 60];
 const offsets = [0, 1, 2, 9, 10, 11, 18, 19, 20];
 
-var selected = 0;
+var selected = "0";
 
 function clickedDigit(digit) {
-    console.log("Clicked " + digit.toString())
+    const prev = document.getElementById("digit" + selected);
+    prev.classList = []
     selected = digit;
+    const newBtn = document.getElementById("digit" + selected);
+    newBtn.classList = ["selectedDigit"]
+
+    for (var row = 0; row < 9; row++) {
+        for (var col = 0; col < 9; col++) {
+            const cell = document.getElementById(`cell${row}${col}`);
+            
+            if (cell.innerText == selected) {
+                cell.classList.add("selectedDigit");
+            } else if (cell.classList.contains("selectedDigit")) {
+                cell.classList.remove("selectedDigit");
+            }
+        }
+    }
 }
 
 function clickedCell(cell) {
-    if (selected == 0) return;
-    cell.innerText = selected.toString();
+    if (selected == "0")
+        cell.innerText = "";
+    else cell.innerText = selected;
 }
 
 function createDigits() {
     const parent = document.getElementById("digits");
 
-    for (let d = 1; d < 10; d++) {
+    for (let d = 0; d < 10; d++) {
         const digitBtn = document.createElement('button');
 
-        digitBtn.innerText = d.toString();
+        if (d == "0")
+            digitBtn.innerText = "del"
+        else digitBtn.innerText = d.toString();
         digitBtn.type = "button"
+        digitBtn.id = "digit" + d.toString();
 
         digitBtn.addEventListener('click', () =>{
-            clickedDigit(d)
+            clickedDigit(d.toString())
         });
 
         parent.appendChild(digitBtn);

@@ -27,3 +27,7 @@ button {
 .vspace {
     width: 10px;
 }
+
+.selectedDigit {
+    background-color: grey;
+}
