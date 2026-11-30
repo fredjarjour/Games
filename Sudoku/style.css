@@ -1,0 +1,29 @@
+th, td {
+  border: 2px solid black;
+  margin: 0;
+}
+
+.sudokuCell, button {
+    height: 50px;
+    width: 50px;
+
+    text-align: center;
+    font-size: x-large;
+}
+
+button {
+    margin-right: 10px;
+}
+
+#check {
+    margin-top: 25px;
+    width: 250px;
+}
+
+.hspace {
+    height: 10px
+}
+
+.vspace {
+    width: 10px;
+}
