@@ -205,7 +205,13 @@ function checkResult() {
         for (var col = 0; col < 9; col++) {
             const cell = document.getElementById(`cell${row}${col}`);
             
-            if (seen.includes(cell.innerText) || cell.innerText == "") return false;
+            if (seen.includes(cell.innerText) || cell.innerText == "") {
+                cell.classList.add("wrong");
+                setTimeout(() => {
+                    cell.classList.remove("wrong");
+                }, 2000);
+                return false;
+            }
             seen.push(cell.innerText)
         }
     }
